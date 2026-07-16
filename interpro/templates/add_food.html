@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 id="a1">FOOD FORM:</h1>
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+<div class="b10">
+{{ form.as_p }}
+</div>
+
+<button class="b6" type="submit">Add/UPDATE FOOD</button>
+</form>
+{% endblock %}

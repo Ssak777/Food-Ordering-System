@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Register:</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{form.non_field_errors}}
+
+    {% for field in form %}
+    <div class="b10">
+    <label >{{ field.label }}</label>  <!-- we use this when we dont want to style and directly put boxes    {{ form.as_p }} -->
+    <div id="a17">
+    {{ field }}
+    </div>
+    {% if field.errors %}
+    <div>
+        {{ field.errors }}
+    </div>
+    {% endif %}
+    </div>
+    {% endfor %}
+    <button class="b6" type="submit">REGISTER</button>
+     <p>
+        Already have an Account <b>?</b>
+        <a href="{% url 'login_food' %}">Login</a>
+    </p>
+
+</form>
+{% endblock %}

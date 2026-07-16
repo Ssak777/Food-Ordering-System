@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="b11">
+<h1 id="a15">My Cart:</h1>
+
+<table border="2">
+    <tr>
+        <th>Food</th>
+        <th>Price</th>
+        <th>Quanitity</th>
+        <th>Subtotal</th>
+    </tr>
+     {% for item in items %}
+    <tr>
+   
+    <td>{{ item.food.name }}</td>
+    <td>{{ item.food.price }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>${{ item.subtotal }}</td>
+</tr>
+{% endfor %}
+</table>
+<h3 id="a16">Total:💲{{ total }} </h3>
+<button class="b9" type="submit"><a class="b7" href="{% url 'placeorder' %}">Place Order</a></button>
+</div>
+{% endblock %}

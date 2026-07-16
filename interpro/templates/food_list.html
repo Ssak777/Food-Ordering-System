@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="b5">
+    <div class="hard">
+    <div class="easy">
+        <h2 class="b12">Your Food IS Ready!</h2>
+        <p id="a8">Discover delicious meals from your favorite restaurants and enjoy fast.</p>
+        <p id="a8"> Hassle-free delivery right to your doorstep.</p>
+        <br>
+        <p id="a8"> Order your favorite food anytime, anywhere, with quick delivery and a seamless experience.</p>
+        <br>
+        <p id="a8">Fresh flavors, fast delivery, and your favorite restaurants—all in one app.</p>
+        <br>
+        <p id="a8"><b><i> 🍓Explore, order, and enjoy delicious food with just a few taps.🍓 </i></b></p>
+        <br>
+        <p id="a9"><b> ✯Order Now ✯</b></p>
+    </div>
+    <div>
+        <img class="b13" src="https://imgs.search.brave.com/TkzggKLSQv2rFYRea-bgfIkKMXX_f_VxtW9Dd3Xek4g/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/bWFnbmlmaWMuY29t/L2ZyZWUtcGhvdG8v/dG9wLXZpZXctdGFi/bGUtZnVsbC1mb29k/XzIzLTIxNDkyMDky/MjYuanBnP3NlbXQ9/YWlzX3Rlc3RfYiZ3/PTc0MCZxPTgw">
+    </div>
+    </div>
+</section>
+<h1 id="a1">Food Menu :</h1>
+<form method="get" id="a2" >
+    <input id="a3" type="text" name="q" placeholder="Search Food">
+</form>
+{% if foods %}
+<div class="container">
+{% for food in foods %}
+    <div class="card">
+        <img src="{{food.image.url}}" class="image" >
+        <div class="content">
+            <h4> ⦿ {{food.name}}</h4>
+            <h4> Price -💲{{food.price}}</h4>
+            <h4>Category - {{food.category}}</h4>
+            <h4>Des - {{food.description}}</h4>
+            <h4> Food Available - {{food.available}}</h4>
+            <button type="button" class="b6"><a class="b7" href="{% url 'add_cart' food.id %}"> Add to Cart</a></button>
+        </div>
+    </div>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

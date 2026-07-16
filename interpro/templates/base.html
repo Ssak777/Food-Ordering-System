@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{% block title %} Food App {% endblock %}</title>
+</head>
+<body  id="a6">
+    <h1></h1>
+    <nav  id="a6">
+        <ul id="a14">
+            <li>
+                <img id="a5" src="https://www.mrsfields.com/cdn/shop/files/mrs-fields-logo.png?v=1659079165&width=540">
+            </li>
+        </ul>
+        <ul id="a12">
+            <li><a id="a13" href="{% url 'food_list' %}">➣ Menu</a></li>
+        {% if user.is_authenticated %}
+            <li>
+                <a id="a13" href="{% url 'cart' %}">➣ Cart</a>
+            </li>
+            <li>
+                <a id="a13" href="{% url 'order_history' %}"> ➣ Order History</a>
+            </li>
+
+            <li><a id="a13" href="{% url 'login_food' %}"> ➣ Logout</a></li>
+        </ul>
+        {% else %}
+        <li>
+        <a href="{% url 'login_food' %}">Login</a>
+        </li>
+        <li><a href="{% url 'register' %}">Register</a></li>    
+        {% endif %}
+        
+    </nav>
+    <hr>
+    {% block content %}
+
+
+    {% endblock %}
+</body>
+</html>

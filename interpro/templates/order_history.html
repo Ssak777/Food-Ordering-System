@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Order History</h2>
+
+{% for order in orders %}
+<div>
+    <h3>Order #{{ order.id }}</h3>
+    <p>User: {{ order.user }}</p>
+    <p>Total: {{ order.total_amount }}</p>
+    <p>Order Date: {{ order.created_at }}</p>
+    <button class="b6" type="button"><a class="b7" href="{% url 'order_details' order.id %}"> Order Details</a></button>
+</div>
+{% endfor %}
+<p>Want to add more orders <b>?</b> <a href="{% url 'food_list' %}">➢Menu</a> </p> 
+{% endblock %}
