@@ -1,13 +1,14 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Register:</h2>
 
-<form method="post">
+
+<form class="card5" method="post">
+    <h1 id="a24">Register:</h1>
     {% csrf_token %}
     {{form.non_field_errors}}
 
     {% for field in form %}
-    <div class="b10">
+    <div class="hot">
     <label >{{ field.label }}</label>  <!-- we use this when we dont want to style and directly put boxes    {{ form.as_p }} -->
     <div id="a17">
     {{ field }}
@@ -19,8 +20,8 @@
     {% endif %}
     </div>
     {% endfor %}
-    <button class="b6" type="submit">REGISTER</button>
-     <p>
+    <button class="like" type="submit">REGISTER</button>
+     <p id="dis">
         Already have an Account <b>?</b>
         <a href="{% url 'login_food' %}">Login</a>
     </p>

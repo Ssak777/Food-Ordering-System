@@ -1,15 +1,19 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Order History</h2>
-
-{% for order in orders %}
-<div>
-    <h3>Order #{{ order.id }}</h3>
-    <p>User: {{ order.user }}</p>
-    <p>Total: {{ order.total_amount }}</p>
-    <p>Order Date: {{ order.created_at }}</p>
-    <button class="b6" type="button"><a class="b7" href="{% url 'order_details' order.id %}"> Order Details</a></button>
+<div id="a20">
+<h1 id="a19">Order History :</h1>
+<div class="container1">
+    {% for order in orders %}
+    <div class="card1">
+    <h2 id="v1">Order #{{ order.id }}</h2>
+    <p id="a18">User: {{ order.user }}</p>
+    <p id="a18">Total: 💲 {{ order.total_amount }}</p>
+    <p id="a18">Order Date: {{ order.created_at }}</p>
+    <button class="b14" type="button"><a class="b15" href="{% url 'order_details' order.id %}"> Order Details</a></button>
+    </div>
+    {% endfor %}
 </div>
-{% endfor %}
-<p>Want to add more orders <b>?</b> <a href="{% url 'food_list' %}">➢Menu</a> </p> 
+
+<p id="a18">Want to add more orders <b>? </b> <a class="b15" href="{% url 'food_list' %}"><i class="fas  fa-utensils "></i> Menu</a> </p>
+</div>
 {% endblock %}

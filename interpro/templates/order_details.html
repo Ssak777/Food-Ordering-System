@@ -1,11 +1,22 @@
 {% extends 'base.html' %}
 {% block content %}
-<div>
-    <h4>Items:</h4>
+<div class="rise">
+<div class="container2">
+    
+    <h1 id="a19">Items:</h1>
     {% for item in order.items.all %}
-        <h4> Food Name: {{ item.food.name }}</h4>
-        <h4>Price: {{ item.price }}</h4>
-        <h4>Quanitity: {{ item.quantity }}</h4>
+    <div class="card2">
+        <h4 id="text"> Food Name: {{ item.food.name }}</h4>
+        <h4 id="text">Price: 💲 {{ item.price }}</h4>
+        <h4 id="text">Quanitity: {{ item.quantity }}</h4>
+        {% if item.food.image %}
+            <img src="{{item.food.image.url}}" class="nice" >
+        {% else %}
+        <p>No Image</p>
+        {% endif %}
+    </div>
     {% endfor %}
+    
+</div>
 </div>
 {% endblock %}

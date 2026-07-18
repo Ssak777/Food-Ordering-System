@@ -5,13 +5,22 @@
 
 <table border="2">
     <tr>
+        <th>Image</th>
         <th>Food</th>
         <th>Price</th>
         <th>Quanitity</th>
         <th>Subtotal</th>
+        
     </tr>
      {% for item in items %}
     <tr>
+    <td>
+        {% if item.food.image %}
+    <img src="{{item.food.image.url}}" class="wow" >
+    {% else %}
+    <p>No Image</p>
+    {% endif %}
+    </td>
    
     <td>{{ item.food.name }}</td>
     <td>{{ item.food.price }}</td>
@@ -20,7 +29,9 @@
 </tr>
 {% endfor %}
 </table>
+<div class="card3">
 <h3 id="a16">Total:💲{{ total }} </h3>
-<button class="b9" type="submit"><a class="b7" href="{% url 'placeorder' %}">Place Order</a></button>
+<button class="b16" type="submit"><a class="b17" href="{% url 'placeorder' %}">Place Order</a></button>
+</div>
 </div>
 {% endblock %}

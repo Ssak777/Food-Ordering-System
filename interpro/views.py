@@ -2,7 +2,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .form import FoodForm, RegisterForm
 from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth import login, logout
+from django.contrib.auth import login
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required 
 
 # Create your views here.
@@ -18,7 +19,7 @@ def food_list(request):
     return render(request, 'food_list.html' ,{'foods':foods})
 @login_required
 def add_food(request):
-    if request.user.is_authenticated:
+   
 
         form= FoodForm(request.POST or None,request.FILES or None)
 
@@ -27,8 +28,6 @@ def add_food(request):
             return redirect ('food_list')
     
         return render(request,'add_food.html',{'form':form})
-    else:
-        return redirect('login_food')
 @login_required
 def edit_food(request,pk):
     food= get_object_or_404(Food, pk=pk)
@@ -52,15 +51,13 @@ def delete_food(request,pk):
     return render (request,'delete_food.html',{'food':food})
 @login_required
 def cart(request):
-    if request.user.is_authenticated:
+   
 
         items= Cart.objects.filter(user=request.user)
 
         total= sum(item.subtotal for item in items)
 
         return render(request, 'cart.html',{'items':items,'total':total})
-    else:
-        return redirect('login_food')
 
 @login_required
 def add_cart(request,food_id):
@@ -97,7 +94,7 @@ def login_food(request):
 @login_required
 def user_logout(request):
     logout(request)
-    return redirect('user_login') #redirect function name  # render html page 
+    return redirect('login_food') #redirect function name  # render html page 
 
 
 @login_required
